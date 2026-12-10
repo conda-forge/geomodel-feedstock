@@ -1,32 +1,39 @@
-MACOSX_SDK_VERSION:
-- '13.3'
+DOCKER_PLATFORM:
+- linux/aarch64
 c_stdlib:
-- macosx_deployment_target
+- sysroot
 c_stdlib_version:
-- '13.3'
+- '2.17'
 channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
+clhep:
+- 2.4.7.2
 cxx_compiler:
-- clangxx
+- gxx
 cxx_compiler_version:
-- '21'
+- '15'
+docker_image:
+- quay.io/condaforge/linux-anvil-aarch64:alma10
 expat:
 - '2'
 freetype:
 - '2'
 geant4:
-- 11.3.2
+- 11.5.0
 hdf5:
 - 1.14.6
-macos_machine:
-- arm64-apple-darwin20.0.0
+qt6_main:
+- '6.11'
 sqlite:
 - '3'
 target_platform:
-- osx-arm64
+- linux-aarch64
 xerces_c:
 - '3.3'
+zip_keys:
+- - clhep
+  - geant4
 zlib:
 - '1'

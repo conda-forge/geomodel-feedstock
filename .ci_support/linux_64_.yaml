@@ -8,6 +8,10 @@ channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
+clhep:
+- 2.4.4.0
+- 2.4.7.2
+- 2.4.7.2
 cxx_compiler:
 - gxx
 cxx_compiler_version:
@@ -20,8 +24,8 @@ freetype:
 - '2'
 geant4:
 - 10.7.4
-- 11.3.2
 - 11.4.3
+- 11.5.0
 hdf5:
 - 1.14.6
 qt6_main:
@@ -32,5 +36,8 @@ target_platform:
 - linux-64
 xerces_c:
 - '3.3'
+zip_keys:
+- - clhep
+  - geant4
 zlib:
 - '1'
