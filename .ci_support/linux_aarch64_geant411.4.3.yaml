@@ -8,6 +8,8 @@ channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
+clhep:
+- 2.4.7.2
 cxx_compiler:
 - gxx
 cxx_compiler_version:
@@ -30,5 +32,8 @@ target_platform:
 - linux-aarch64
 xerces_c:
 - '3.3'
+zip_keys:
+- - clhep
+  - geant4
 zlib:
 - '1'
