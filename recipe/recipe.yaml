@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "6.33.0"
-  build_number: 2
+  build_number: 3
 
 recipe:
   name: geomodel-split
@@ -232,6 +232,11 @@ outputs:
         - geant4
         - freetype
         - clhep
+      # geant4's qt builds run-export geant4-qt-mutex. Nothing here uses
+      # Geant4's Qt UI or vis drivers, so either geant4 build is fine.
+      ignore_run_exports:
+        by_name:
+          - geant4-qt-mutex
       run_exports:
         weak:
           - ${{ pin_subpackage('geomodel-g4', upper_bound='x.x') }}
@@ -291,6 +296,11 @@ outputs:
         - hdf5
         - xerces-c
         - nlohmann_json
+      # geant4's qt builds run-export geant4-qt-mutex. Nothing here uses
+      # Geant4's Qt UI or vis drivers, so either geant4 build is fine.
+      ignore_run_exports:
+        by_name:
+          - geant4-qt-mutex
       run_exports:
         weak:
           - ${{ pin_subpackage('geomodel-fullsimlight', upper_bound='x.x') }}
