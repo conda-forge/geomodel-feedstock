@@ -1,8 +1,8 @@
 schema_version: 1
 
 context:
-  version: "6.33.0"
-  build_number: 3
+  version: "6.34.0"
+  build_number: 0
 
 recipe:
   name: geomodel-split
@@ -10,7 +10,7 @@ recipe:
 
 source:
   url: https://gitlab.cern.ch/GeoModelDev/GeoModel/-/archive/${{ version }}/GeoModel-${{ version }}.tar.gz
-  sha256: 3d53d7f602f3f01addcb1f598f16bc99c7e13451259aab55dceb5c3f3cc8a966
+  sha256: a6f1d2c2cc8e910618eca4f06f97acff4eb4a60220bfff97ff799960d192e978
 
 build:
   number: ${{ build_number }}
