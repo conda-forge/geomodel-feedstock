@@ -346,14 +346,16 @@ outputs:
         - osx
       files:
         - bin/gmex
+        - bin/gmex-copy-vis-attributes
         - bin/gmgraphbrowser
         - lib/libGX*.so*
         - lib/gxplugins/**
-        - include/VP1*/**
+        - include/GMEX*/**
         - include/GX*/**
         - lib/cmake/GeoModelVisualization/**
         - share/gmex/**
         - share/man/man1/gmex.1
+        - share/man/man1/gmgraphbrowser.1
     requirements:
       build:
         - ${{ compiler('cxx') }}
@@ -374,7 +376,10 @@ outputs:
       - package_contents:
           bin:
             - gmex
+            - gmex-copy-vis-attributes
+            - gmgraphbrowser
           files:
+            - include/GMEXBase/GXController.h
             - lib/cmake/GeoModelVisualization/GeoModelVisualizationConfig.cmake
     about:
       homepage: https://geomodel.web.cern.ch/
