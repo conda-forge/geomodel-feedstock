@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "6.34.0"
-  build_number: 0
+  build_number: 1
 
 recipe:
   name: geomodel-split
@@ -230,7 +230,6 @@ outputs:
       host:
         - ${{ pin_subpackage('geomodel-core', exact=True) }}
         - geant4
-        - freetype
         - clhep
       # geant4's qt builds run-export geant4-qt-mutex. Nothing here uses
       # Geant4's Qt UI or vis drivers, so either geant4 build is fine.
@@ -267,6 +266,11 @@ outputs:
       # See geomodel-core.
       run_exports: false
     build:
+      dynamic_linking:
+        # On macOS each plugin records its own install name, which does not
+        # resolve because the plugins are in share/FullSimLight, not lib.
+        missing_dso_allowlist:
+          - "@rpath/lib*Plugin.1.dylib"
       files:
         - bin/fullSimLight
         - bin/fillHistogramExample
@@ -288,13 +292,15 @@ outputs:
       host:
         - ${{ pin_subpackage('geomodel-core', exact=True) }}
         - ${{ pin_subpackage('geomodel-g4', exact=True) }}
-        - ${{ pin_subpackage('geomodel-tools', exact=True) }}
         - geant4
-        - freetype
         - clhep
         # libGenerateHitsPlugin and libGenerateTracksPlugin write HDF5.
         - hdf5
-        - xerces-c
+        # On macOS the GDML code in Geant4 is a separate library, and nothing
+        # here links Xerces directly.
+        - if: linux
+          then:
+            - xerces-c
         - nlohmann_json
       # geant4's qt builds run-export geant4-qt-mutex. Nothing here uses
       # Geant4's Qt UI or vis drivers, so either geant4 build is fine.
@@ -340,14 +346,16 @@ outputs:
         - osx
       files:
         - bin/gmex
+        - bin/gmex-copy-vis-attributes
         - bin/gmgraphbrowser
         - lib/libGX*.so*
         - lib/gxplugins/**
-        - include/VP1*/**
+        - include/GMEX*/**
         - include/GX*/**
         - lib/cmake/GeoModelVisualization/**
         - share/gmex/**
         - share/man/man1/gmex.1
+        - share/man/man1/gmgraphbrowser.1
     requirements:
       build:
         - ${{ compiler('cxx') }}
@@ -358,13 +366,9 @@ outputs:
         - coin3d
         - soqt6
         - hdf5
-        - libglvnd-devel
         - libglx-devel
         - libegl-devel
         - libopengl-devel
-        - libglu
-        - xorg-libx11
-        - xorg-libxext
       run_exports:
         weak:
           - ${{ pin_subpackage('geomodel-visualization', upper_bound='x.x') }}
@@ -372,7 +376,10 @@ outputs:
       - package_contents:
           bin:
             - gmex
+            - gmex-copy-vis-attributes
+            - gmgraphbrowser
           files:
+            - include/GMEXBase/GXController.h
             - lib/cmake/GeoModelVisualization/GeoModelVisualizationConfig.cmake
     about:
       homepage: https://geomodel.web.cern.ch/

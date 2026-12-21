@@ -11,6 +11,23 @@ Home: https://geomodel.web.cern.ch/
 
 Package license: Apache-2.0
 
+Summary: GeoModel metapackage (core + tools + G4 + FullSimLight)
+
+Development: https://gitlab.cern.ch/GeoModelDev/GeoModel
+
+Convenience metapackage that pulls in the core GeoModel stack:
+geomodel-core, geomodel-tools, geomodel-g4 and
+geomodel-fullsimlight. The visualization stack
+(geomodel-visualization) is opt-in and not pulled in by this
+metapackage.
+
+About geomodel-core
+-------------------
+
+Home: https://geomodel.web.cern.ch/
+
+Package license: Apache-2.0
+
 Summary: GeoModel core kernel and I/O libraries
 
 Development: https://gitlab.cern.ch/GeoModelDev/GeoModel
@@ -67,23 +84,6 @@ descriptions, plus command-line utilities (gmcat,
 gmstatistics, gmintegritycheck, gdml2gm, dumpGeoXML) for
 working with GeoModel SQLite geometry files.
 
-About geomodel
---------------
-
-Home: https://geomodel.web.cern.ch/
-
-Package license: Apache-2.0
-
-Summary: GeoModel metapackage (core + tools + G4 + FullSimLight)
-
-Development: https://gitlab.cern.ch/GeoModelDev/GeoModel
-
-Convenience metapackage that pulls in the core GeoModel stack:
-geomodel-core, geomodel-tools, geomodel-g4 and
-geomodel-fullsimlight. The visualization stack
-(geomodel-visualization) is opt-in and not pulled in by this
-metapackage.
-
 About geomodel-visualization
 ----------------------------
 
@@ -110,45 +110,6 @@ Current build status
       <a href="https://github.com/conda-forge/geomodel-feedstock/actions/workflows/conda-build.yml">
         <img src="https://github.com/conda-forge/geomodel-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
-    </td>
-  </tr>
-    
-  <tr>
-    <td>Azure</td>
-    <td>
-      <details>
-        <summary>
-          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=28669&branchName=main">
-            <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/geomodel-feedstock?branchName=main">
-          </a>
-        </summary>
-        <table>
-          <thead><tr><th>Variant</th><th>Status</th></tr></thead>
-          <tbody><tr>
-              <td>osx_arm64_geant410.7.4</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=28669&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/geomodel-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_geant410.7.4" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_geant411.4.3</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=28669&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/geomodel-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_geant411.4.3" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_geant411.5.0</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=28669&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/geomodel-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_geant411.5.0" alt="variant">
-                </a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </details>
     </td>
   </tr>
 </table>
