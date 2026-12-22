@@ -1,0 +1,37 @@
+MACOSX_SDK_VERSION:
+- '13.3'
+c_stdlib:
+- macosx_deployment_target
+c_stdlib_version:
+- '13.3'
+channel_sources:
+- conda-forge
+channel_targets:
+- conda-forge main
+clhep:
+- 2.4.7.2
+cxx_compiler:
+- clangxx
+cxx_compiler_version:
+- '22'
+expat:
+- '2'
+freetype:
+- '2'
+geant4:
+- 11.5.0
+hdf5:
+- 1.14.6
+macos_machine:
+- x86_64-apple-darwin13.4.0
+sqlite:
+- '3'
+target_platform:
+- osx-64
+xerces_c:
+- '3.3'
+zip_keys:
+- - clhep
+  - geant4
+zlib:
+- '1'

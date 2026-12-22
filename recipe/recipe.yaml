@@ -14,11 +14,10 @@ source:
 
 build:
   number: ${{ build_number }}
-  # On macOS only Apple silicon is built, and without the visualization
-  # stack (see geomodel-visualization below).
+  # macOS is built without the visualization stack (see
+  # geomodel-visualization below).
   skip:
     - win
-    - osx and x86_64
 
 outputs:
 
